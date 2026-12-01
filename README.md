@@ -1,26 +1,16 @@
-<div align="center">
-
-<img src="./logo-screenshot.svg" width="120" alt="tools-screenshot logo" />
-
 # tools-screenshot
 
-Capture any window on Windows in high resolution, with the browser toolbar removed automatically.
-
-</div>
-
----
+A Windows command-line tool and Node.js API for capturing a specific window at high resolution. It removes the browser toolbar automatically.
 
 ## What it does
 
-- Captures a specific window, not just the whole screen
-- Removes the browser navigation bar (Firefox, Chrome, Edge, Brave, Opera, Vivaldi, Arc, Zen…)
-- Makes the image larger and sharper
-- Handles multiple monitors
-- Saves as PNG, JPG or WebP
+- Captures one window instead of the whole screen.
+- Removes the navigation bar from Firefox, Chrome, Edge, Brave, Opera, Vivaldi, Arc, and Zen.
+- Enlarges and sharpens the result.
+- Handles multiple monitors.
+- Saves PNG, JPG, or WebP.
 
-Works on Windows with Node.js 20.9 or newer.
-
----
+Requires Windows and Node.js 20.9 or later.
 
 ## Install
 
@@ -28,17 +18,15 @@ Works on Windows with Node.js 20.9 or newer.
 npm install -g tools-screenshot
 ```
 
-This installs two commands: `sw` and `screenshot-win`.
+This installs `sw` and `screenshot-win`.
 
----
-
-## Quick start
+## Usage
 
 ```bash
 # Pick a window from a menu
 sw
 
-# See the available windows
+# List open windows
 sw --list
 
 # Capture an app
@@ -52,40 +40,31 @@ sw --app firefox --output ./shot.webp
 sw --app firefox --no-trim-nav
 ```
 
-By default, images are saved in `./captures/` and enlarged 2×.
-
-If several windows belong to the same app, use the id shown by `--list`:
+Images are saved in `./captures/` and enlarged 2 times by default. If several windows belong to the same app, use the id from `--list`:
 
 ```bash
 sw --id 12345678
 ```
 
----
-
-## Options
-
-| Option            | Description                              |
-| ----------------- | ---------------------------------------- |
-| `--app <name>`    | App or window name to capture            |
-| `--id <id>`       | Exact window id (shown by `--list`)      |
-| `--scale <n>`     | Enlargement factor, default `2`          |
-| `--width <n>`     | Target width in pixels (overrides scale) |
-| `--output <path>` | Output file (`.png`, `.jpg` or `.webp`)  |
-| `--trim-nav`      | Force toolbar removal                    |
-| `--no-trim-nav`   | Keep the toolbar                         |
-| `--list`          | List open windows                        |
-
----
+| Option | Purpose |
+|---|---|
+| `--app <name>` | App or window name to capture |
+| `--id <id>` | Exact window id from `--list` |
+| `--scale <n>` | Enlargement factor, default `2` |
+| `--width <n>` | Target width in pixels, overrides scale |
+| `--output <path>` | Output file, `.png`, `.jpg`, or `.webp` |
+| `--trim-nav` | Force toolbar removal |
+| `--no-trim-nav` | Keep the toolbar |
+| `--list` | List open windows |
 
 ## Use from code
 
 ```js
 const { capture, listWindows } = require('tools-screenshot');
 
-// List open windows: { id, title, process, isBrowser }
 const windows = listWindows();
+// { id, title, process, isBrowser }
 
-// Capture a window
 const result = await capture({
   app: 'firefox',
   scale: 2,
@@ -96,19 +75,14 @@ console.log(result.finalWidth, result.finalHeight);
 console.log(result.output);
 ```
 
-Main options: `app`, `windowId`, `scale`, `width`, `output`, `trimNav`.
+Main options: `app`, `windowId`, `scale`, `width`, `output`, and `trimNav`.
 
----
+## Notes
 
-## Good to know
-
-- **Windows only.**
-- If the window is behind another one, the tool tries to capture it directly. This works for most apps, but not all. For the best result, keep the window visible.
-- A window spread across several monitors is captured from the monitor where most of it is.
-- Toolbar removal is automatic for browsers. Use `--no-trim-nav` to keep it, or `--trim-nav` to force it on another app.
+- Windows only.
+- A window behind another one can often be captured directly, but keeping it visible gives better results.
+- A window spread across monitors is captured from the monitor where most of it is.
 - Minimized windows cannot be captured.
-
----
 
 ## Development
 
@@ -118,8 +92,6 @@ npm test
 npm run check
 ```
 
----
-
 ## License
 
-MIT
+MIT. See LICENSE.
