@@ -10,7 +10,9 @@ A Windows command-line tool and Node.js API for capturing a specific window at h
 - Handles multiple monitors.
 - Saves PNG, JPG, or WebP.
 
-Requires Windows and Node.js 20.9 or later.
+## Requirements
+
+Windows and Node.js 20.9 or later.
 
 ## Install
 
@@ -40,7 +42,7 @@ sw --app firefox --output ./shot.webp
 sw --app firefox --no-trim-nav
 ```
 
-Images are saved in `./captures/` and enlarged 2 times by default. If several windows belong to the same app, use the id from `--list`:
+Images are saved in `./captures/` and scaled 2x by default. If several windows belong to the same app, use the id from `--list`:
 
 ```bash
 sw --id 12345678
